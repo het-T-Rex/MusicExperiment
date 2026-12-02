@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音乐，正在被重新生成 — AI × 音乐专题</title>
+<meta name="description" content="AI 在音乐领域做了什么？从 1951 年的计算机音乐到生成式 AI，一份关于发展史、代表案例、作曲工具、行业影响与版权争议的专题。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23f3f0e8'/><circle cx='50' cy='50' r='34' fill='%2312100c'/><circle cx='50' cy='50' r='11' fill='%23ff4b1f'/></svg>">
+<style>
+  :root{
+    --paper:#f3f0e8;
+    --paper-2:#eae5d9;
+    --card:#fbf9f3;
+    --ink:#12100c;
+    --ink-2:#3f3a31;
+    --muted:#6d675a;
+    --line:rgba(18,16,12,.13);
+    --line-strong:rgba(18,16,12,.3);
+    --accent:#ff4b1f;
+    --accent-deep:#c43210;
+    --blue:#3b3bff;
+    --lime:#d9f24b;
+    --pink:#ffb3c7;
+    --on-dark:rgba(243,240,232,.66);
+    --ease:cubic-bezier(.22,.68,.18,1);
+    --sans:"Inter","Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --mono:"SFMono-Regular","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+    --serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,p{margin:0}
+  ul,ol{list-style:none;margin:0;padding:0}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  svg{display:block}
+  ::selection{background:var(--accent);color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px}
+  [hidden]{display:none !important}
+
+  .wrap{width:min(1240px,calc(100% - 48px));margin:0 auto}
+  .skip{
+    position:absolute;left:16px;top:-100px;z-index:100;
+    background:var(--ink);color:var(--paper);padding:10px 16px;text-decoration:none;font-size:13px;
+  }
+  .skip:focus{top:12px}
+
+  /* ---------- 顶部 ---------- */
+  .progress{
+    position:fixed;left:0;top:0;z-index:80;
+    width:100%;height:2px;background:var(--accent);
+    transform:scaleX(0);transform-origin:0 50%;
+    transition:transform .1s linear;
+  }
+  .site-head{
+    position:sticky;top:0;z-index:60;
+    background:rgba(243,240,232,.82);
+    -webkit-backdrop-filter:blur(16px);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s,background .3s;
+  }
+  .site-head.scrolled{border-bottom-color:var(--line);background:rgba(243,240,232,.94)}
+  .head-inner{
+    width:min(1280px,calc(100% - 48px));
+    height:72px;margin:0 auto;
+    display:flex;align-items:center;gap:clamp(16px,3vw,40px);
+  }
+  .brand{
+    display:inline-flex;align-items:center;gap:10px;
+    text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.01em;
+    flex:none;
+  }
+  .brand-mark{
+    width:24px;height:24px;border-radius:50%;
+    background:radial-gradient(circle,var(--paper) 0 13%,var(--accent) 14% 34%,var(--ink) 35% 100%);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);
+  }
+  .brand small{
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;
+    color:var(--muted);font-weight:400;margin-left:2px;text-transform:uppercase;
+  }
+  .nav{display:flex;gap:clamp(14px,2vw,26px);margin-left:auto}
+  .nav a{
+    position:relative;padding:7px 0;
+    text-decoration:none;text-transform:uppercase;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-2);
+  }
+  .nav a::after{
+    content:"";position:absolute;left:0;bottom:0;
+    width:100%;height:1px;background:currentColor;
+    transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--ease);
+  }
+  .nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+  .nav a.active{color:var(--accent-deep)}
+  .head-cta{
+    flex:none;display:inline-flex;align-items:center;gap:8px;
+    background:var(--ink);color:var(--paper);text-decoration:none;
+    padding:10px 15px;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+    border:1px solid var(--ink);
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease);
+  }
+  .head-cta:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--accent)}
+  .head-cta span{font-size:12px}
+  .menu-btn{
+    display:none;width:40px;height:40px;margin-left:auto;
+    align-items:center;justify-content:center;flex-direction:column;gap:5px;
+    background:transparent;border:1px solid var(--line-strong);cursor:pointer;
+  }
+  .menu-btn span{display:block;width:16px;height:1.5px;background:var(--ink);transition:transform .25s}
+  .menu-open .menu-btn span:nth-child(1){transform:translateY(3.2px) rotate(45deg)}
+  .menu-open .menu-btn span:nth-child(2){transform:translateY(-3.3px) rotate(-45deg)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    display:flex;flex-direction:column;
+    min-height:calc(100svh - 72px);
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:74px 74px;
+    opacity:.42;
+    -webkit-mask-image:radial-gradient(ellipse at 55% 42%,#000 22%,transparent 76%);
+    mask-image:radial-gradient(ellipse at 55% 42%,#000 22%,transparent 76%);
+  }
+  .hero-inner{
+    position:relative;z-index:1;flex:1;
+    width:min(1280px,calc(100% - 48px));margin:0 auto;
+    display:grid;grid-template-columns:1.08fr .92fr;
+    align-items:center;gap:clamp(24px,4vw,56px);
+    padding:clamp(44px,7vh,84px) 0 clamp(40px,6vh,68px);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    color:var(--accent-deep);text-transform:uppercase;
+    animation:riseIn .8s var(--ease) both;
+  }
+  .eyebrow::before{
+    content:"";width:7px;height:7px;border-radius:50%;
+    background:var(--accent);
+    animation:blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink{50%{opacity:.35;transform:scale(.7)}}
+  .hero h1{
+    font-size:clamp(2.55rem,7vw,6.4rem);
+    line-height:.99;letter-spacing:-.045em;font-weight:800;
+    margin:20px 0 26px;max-width:11ch;
+    animation:riseIn .9s .05s var(--ease) both;
+    text-wrap:balance;
+  }
+  .hero h1 .mark{
+    display:inline-block;
+    background:var(--accent);
+    padding:0 .08em .02em;
+    margin:0 -.01em;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+  .hero-lead{
+    max-width:46ch;
+    color:var(--ink-2);font-size:clamp(14.5px,1.3vw,16.5px);
+    line-height:1.85;
+    animation:riseIn .9s .11s var(--ease) both;
+  }
+  .hero-actions{
+    display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;
+    margin-top:30px;
+    animation:riseIn .9s .17s var(--ease) both;
+  }
+  .btn-dark{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--ink);color:var(--paper);text-decoration:none;
+    padding:14px 20px;border:1px solid var(--ink);
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease);
+  }
+  .btn-dark:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent)}
+  .btn-text{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;color:var(--ink);text-decoration:none;
+    border-bottom:1px solid var(--ink);padding-bottom:3px;
+  }
+  .btn-text:hover{color:var(--accent-deep);border-color:var(--accent-deep)}
+  .hero-anchors{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    margin-top:clamp(34px,5vh,58px);padding-top:20px;
+    border-top:1px solid var(--line);
+    animation:riseIn .9s .23s var(--ease) both;
+  }
+  .hero-anchors a{text-decoration:none;display:block;group:none;transition:color .2s}
+  .hero-anchors a:hover{color:var(--accent-deep)}
+  .hero-anchors .y{display:block;font-family:var(--serif);font-size:23px;line-height:1}
+  .hero-anchors .t{
+    display:block;margin-top:7px;
+    font-family:var(--mono);font-size:9px;line-height:1.55;
+    letter-spacing:.03em;color:var(--muted);
+  }
+
+  .hero-art{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    min-height:380px;
+    animation:riseIn 1s .1s var(--ease) both;
+  }
+  .disc-stage{
+    position:relative;
+    width:min(36vw,430px);aspect-ratio:1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .disc{
+    position:absolute;inset:0;border-radius:50%;
+    background:
+      radial-gradient(circle,#141009 0 21%,#ff4b1f 21.4% 22.2%,#12100c 22.7% 100%),
+      repeating-radial-gradient(circle at 50% 50%,#191510 0 2px,#0c0a07 2px 4px,#16120e 4px 5px,#080706 5px 7px);
+    box-shadow:
+      0 22px 50px rgba(18,16,12,.22),
+      inset 0 0 80px rgba(0,0,0,.65);
+    animation:spin 70s linear infinite;
+  }
+  .disc::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 20deg,transparent 0 18%,rgba(255,255,255,.13) 21%,transparent 26%,transparent 58%,rgba(255,255,255,.07) 62%,transparent 66%);
+    mix-blend-mode:screen;
+  }
+  .orbit{
+    position:absolute;inset:-9%;
+    width:118%;height:118%;
+    animation:spinReverse 52s linear infinite;
+    color:var(--ink);opacity:.58;
+  }
+  .orbit text{
+    font-family:var(--mono);font-size:10px;letter-spacing:2.6px;
+    fill:currentColor;text-transform:uppercase;
+  }
+  .disc-label{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:31.5%;aspect-ratio:1;border-radius:50%;
+    background:var(--accent);color:var(--ink);
+    border:1px solid rgba(0,0,0,.18);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    box-shadow:inset 0 0 30px rgba(0,0,0,.08);
+  }
+  .disc-label b{font-family:var(--serif);font-size:clamp(26px,3.6vw,46px);line-height:1;font-weight:400}
+  .disc-label span{
+    margin-top:7px;font-family:var(--mono);
+    font-size:7.5px;letter-spacing:.12em;line-height:1.5;text-transform:uppercase;
+  }
+  .disc-caption{
+    position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);
+    font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);
+    white-space:nowrap;text-transform:uppercase;
+  }
+  .hero-tag{
+    position:absolute;z-index:2;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;
+    background:var(--paper);border:1px solid var(--ink);
+    padding:7px 10px;white-space:nowrap;
+    box-shadow:3px 3px 0 var(--ink);
+  }
+  .tag-a{top:6%;left:-7%;animation:float 6.5s ease-in-out infinite}
+  .tag-b{right:-5%;bottom:12%;animation:float 7.5s ease-in-out infinite reverse}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes spinReverse{to{transform:rotate(-360deg)}}
+  @keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+  .marquee{
+    position:relative;z-index:1;
+    border-top:1px solid var(--ink);
+    background:var(--ink);color:var(--on-dark);
+    overflow:hidden;padding:11px 0;
+  }
+  .marquee-track{display:flex;width:max-content;animation:marquee 34s linear infinite}
+  .marquee-group{display:flex;flex:none}
+  .marquee span{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    white-space:nowrap;text-transform:uppercase;padding-right:24px;
+  }
+  .marquee i{color:var(--accent);font-style:normal;padding-right:24px}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ---------- 通用 section ---------- */
+  .section{padding:clamp(68px,9vw,122px) 0;border-top:1px solid var(--line)}
+  .section:first-of-type{border-top:0}
+  .sec-head{
+    display:grid;grid-template-columns:110px minmax(0,1fr);
+    gap:clamp(16px,3vw,36px);
+    margin-bottom:clamp(36px,5vw,60px);
+  }
+  .sec-no{
+    display:flex;align-items:center;gap:10px;
+    padding-top:9px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--accent-deep);
+  }
+  .sec-no::before{content:"";width:26px;height:1px;background:currentColor;flex:none}
+  .kicker{
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:15px;
+  }
+  .sec-head h2{
+    font-size:clamp(2rem,4.4vw,3.7rem);
+    line-height:1.06;letter-spacing:-.035em;font-weight:800;
+    max-width:18ch;
+  }
+  .sec-lead{
+    margin-top:18px;max-width:63ch;
+    font-size:clamp(14px,1.3vw,16px);line-height:1.85;color:var(--muted);
+  }
+  .sec-lead strong{color:var(--ink);font-weight:600}
+  .scroll-margin{scroll-margin-top:88px}
+
+  /* ---------- 01 能力 ---------- */
+  .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .cap-card{
+    position:relative;
+    display:flex;flex-direction:column;gap:13px;
+    min-height:228px;padding:26px 24px 22px;
+    background:var(--card);border:1px solid var(--line);
+    transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s;
+  }
+  .cap-card::before{
+    content:"";position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:3px;
+    background:var(--cap-c,var(--accent));
+  }
+  .cap-card:nth-child(3n+2){--cap-c:var(--blue)}
+  .cap-card:nth-child(3n+3){--cap-c:var(--lime)}
+  .cap-card:nth-child(3n+1){--cap-c:var(--accent)}
+  .cap-card:nth-child(4){--cap-c:var(--pink)}
+  .cap-card:nth-child(5){--cap-c:var(--accent)}
+  .cap-card:hover{
+    transform:translate(-3px,-3px);
+    box-shadow:6px 6px 0 var(--ink);
+    border-color:var(--line-strong);
+  }
+  .cap-top{display:flex;align-items:flex-start;justify-content:space-between}
+  .cap-icon{
+    width:38px;height:38px;flex:none;
+    display:grid;place-items:center;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+  }
+  .cap-icon svg{width:19px;height:19px}
+  .cap-no{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
+  .cap-card h3{font-size:17px;line-height:1.35;letter-spacing:-.01em;font-weight:700;margin-top:4px}
+  .cap-card p{font-size:13px;line-height:1.75;color:var(--muted)}
+  .cap-ex{
+    margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;color:var(--muted);
+  }
+  .cap-ex b{color:var(--ink);font-weight:500}
+
+  /* ---------- 02 时间线 ---------- */
+  .timeline{position:relative;max-width:1000px;margin:0 auto}
+  .timeline::before{
+    content:"";position:absolute;left:50%;top:6px;bottom:0;width:1px;
+    background:var(--line-strong);
+  }
+  .tl-item{
+    position:relative;width:50%;
+    padding:0 52px 46px 0;
+  }
+  .tl-item:nth-child(even){
+    margin-left:50%;
+    padding:0 0 46px 52px;
+  }
+  .tl-dot{
+    position:absolute;top:13px;right:-5px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--ink);
+    box-sizing:content-box;
+  }
+  .tl-item:nth-child(even) .tl-dot{right:auto;left:-5px}
+  .tl-item.key .tl-dot{background:var(--accent);border-color:var(--accent)}
+  .tl-year{
+    display:flex;align-items:baseline;gap:10px;
+    font-family:var(--serif);font-size:clamp(26px,2.9vw,38px);line-height:1;
+    letter-spacing:-.02em;margin-bottom:10px;
+  }
+  .tl-item.key .tl-year{color:var(--accent-deep)}
+  .tl-year small{
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;
+    color:var(--muted);text-transform:uppercase;
+  }
+  .tl-item h3{font-size:16px;font-weight:700;line-height:1.4;margin-bottom:7px}
+  .tl-item p{font-size:13px;line-height:1.75;color:var(--muted)}
+  .tl-note{
+    grid-column:1 / -1;text-align:center;
+    margin-top:6px;font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.04em;
+  }
+
+  /* ---------- 03 案例 ---------- */
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .case-card{
+    display:flex;flex-direction:column;
+    background:var(--card);border:1px solid var(--line);
+    transition:transform .28s var(--ease),box-shadow .28s var(--ease);
+  }
+  .case-card:nth-child(even){margin-top:44px}
+  .case-card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+  .case-art{
+    position:relative;height:188px;overflow:hidden;
+    display:flex;align-items:flex-end;justify-content:space-between;
+    padding:18px 20px;isolation:isolate;
+  }
+  .case-card[data-tone="orange"] .case-art{background:var(--accent);color:var(--ink)}
+  .case-card[data-tone="orange"] .case-art::before{
+    background:repeating-radial-gradient(circle at 74% 46%,transparent 0 13px,rgba(18,16,12,.15) 13px 14px);
+  }
+  .case-card[data-tone="blue"] .case-art{background:var(--blue);color:var(--paper)}
+  .case-card[data-tone="blue"] .case-art::before{
+    background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.16) 18px 19px);
+  }
+  .case-card[data-tone="lime"] .case-art{background:var(--lime);color:var(--ink)}
+  .case-card[data-tone="lime"] .case-art::before{
+    background-image:radial-gradient(rgba(18,16,12,.2) 1.2px,transparent 1.2px);
+    background-size:14px 14px;
+  }
+  .case-card[data-tone="ink"] .case-art{background:var(--ink);color:var(--paper)}
+  .case-card[data-tone="ink"] .case-art::before{
+    background:repeating-radial-gradient(circle at 30% 110%,transparent 0 18px,rgba(243,240,232,.13) 18px 19px);
+  }
+  .case-card[data-tone="pink"] .case-art{background:var(--pink);color:var(--ink)}
+  .case-card[data-tone="pink"] .case-art::before{
+    background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(18,16,12,.13) 14px 15px);
+  }
+  .case-card[data-tone="paper"] .case-art{background:var(--paper-2);color:var(--ink)}
+  .case-card[data-tone="paper"] .case-art::before{
+    background:repeating-linear-gradient(0deg,transparent 0 20px,rgba(18,16,12,.12) 20px 21px);
+  }
+  .case-art::before{content:"";position:absolute;inset:0;z-index:-1}
+  .case-type{
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;
+    border:1px solid currentColor;padding:5px 7px;text-transform:uppercase;
+    background:rgba(255,255,255,.14);
+  }
+  .case-year{
+    font-family:var(--serif);font-size:clamp(52px,6vw,82px);
+    line-height:.82;letter-spacing:-.05em;
+  }
+  .case-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+  .case-body h3{font-size:21px;line-height:1.25;letter-spacing:-.02em;margin-bottom:6px}
+  .case-body .case-from{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;
+    color:var(--muted);margin-bottom:14px;
+  }
+  .case-body p{font-size:13px;line-height:1.78;color:var(--ink-2)}
+  .case-take{
+    margin-top:18px;padding-top:15px;border-top:1px solid var(--line);
+    font-size:12.5px;line-height:1.7;color:var(--muted);
+  }
+  .case-take b{
+    display:inline-block;margin-right:7px;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;
+    color:var(--accent-deep);text-transform:uppercase;
+  }
+
+  /* ---------- 04 工具 ---------- */
+  .tools-top{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:18px;flex-wrap:wrap;margin-bottom:24px;
+  }
+  .tool-filters{display:flex;flex-wrap:wrap;gap:7px}
+  .filter{
+    cursor:pointer;background:transparent;
+    border:1px solid var(--line-strong);
+    padding:9px 13px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.04em;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .filter:hover{background:var(--paper-2)}
+  .filter.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .filter span{opacity:.55;margin-left:4px;font-size:8.5px}
+  .tool-count{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.05em}
+  .tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tool-card{
+    display:flex;flex-direction:column;
+    min-height:260px;padding:22px;
+    background:var(--card);border:1px solid var(--line);
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;
+  }
+  .tool-card:hover{
+    transform:translate(-3px,-3px);
+    box-shadow:6px 6px 0 var(--ink);
+    border-color:var(--line-strong);
+  }
+  .tool-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .tool-cat{display:inline-flex;align-items:center;gap:6px}
+  .tool-cat::before{
+    content:"";width:6px;height:6px;border-radius:50%;background:var(--dot,var(--accent));
+  }
+  .tool-card[data-cat="song"]{--dot:var(--accent)}
+  .tool-card[data-cat="score"]{--dot:var(--blue)}
+  .tool-card[data-cat="audio"]{--dot:var(--accent-deep)}
+  .tool-card[data-cat="research"]{--dot:#7a9a00}
+  .tool-card h3{font-size:24px;letter-spacing:-.03em;margin:20px 0 10px}
+  .tool-card p{font-size:12.5px;line-height:1.75;color:var(--muted)}
+  .tool-tags{display:flex;flex-wrap:wrap;gap:5px;margin:16px 0 20px}
+  .tool-tags li{
+    font-size:9.5px;color:var(--muted);
+    border:1px solid var(--line);padding:4px 7px;
+    font-family:var(--mono);letter-spacing:.02em;
+  }
+  .tool-link{
+    margin-top:auto;width:max-content;
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.03em;
+    text-decoration:none;color:var(--ink);
+    border-bottom:1px solid var(--ink);padding-bottom:2px;
+    transition:color .2s,border-color .2s;
+  }
+  .tool-link:hover{color:var(--accent-deep);border-color:var(--accent-deep)}
+  .tool-link span{font-size:11px}
+
+  /* ---------- 05 影响（深色） ---------- */
+  .impact{
+    background:var(--ink);color:var(--paper);
+    border-top:0;border-bottom:0;
+    position:relative;overflow:hidden;
+  }
+  .impact::before{
+    content:"";position:absolute;right:-12%;top:-30%;
+    width:56vw;height:56vw;max-width:760px;max-height:760px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(255,75,31,.16),transparent 62%);
+    pointer-events:none;
+  }
+  .impact .sec-no{color:var(--accent)}
+  .impact .kicker{color:var(--on-dark)}
+  .impact h2{color:var(--paper)}
+  .impact .sec-lead{color:var(--on-dark)}
+  .impact-grid{
+    display:grid;grid-template-columns:1fr 1fr;
+    border:1px solid rgba(243,240,232,.18);
+  }
+  .imp-col{padding:clamp(24px,3.4vw,42px)}
+  .imp-col + .imp-col{border-left:1px solid rgba(243,240,232,.18)}
+  .imp-col h3{
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:30px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--on-dark);font-weight:400;
+  }
+  .imp-col h3 span{
+    display:grid;place-items:center;width:22px;height:22px;
+    border:1px solid currentColor;font-size:12px;
+  }
+  .imp-list{display:flex;flex-direction:column;gap:26px}
+  .imp-list li{display:grid;grid-template-columns:28px 1fr;gap:13px}
+  .imp-list .n{
+    font-family:var(--serif);font-size:15px;color:var(--accent);
+    padding-top:2px;
+  }
+  .imp-list h4{font-size:15px;line-height:1.4;margin-bottom:6px;font-weight:600;color:var(--paper)}
+  .imp-list p{font-size:12.5px;line-height:1.75;color:var(--on-dark)}
+  .impact-quote{
+    margin:clamp(48px,7vw,84px) auto 0;max-width:900px;
+    text-align:center;
+    font-size:clamp(22px,3.6vw,40px);line-height:1.35;letter-spacing:-.03em;
+    font-weight:600;color:var(--paper);
+  }
+  .impact-quote em{font-style:normal;color:var(--accent)}
+  .workflow{
+    margin-top:clamp(44px,6vw,72px);padding-top:30px;
+    border-top:1px solid rgba(243,240,232,.18);
+    display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+  }
+  .wf-step{
+    position:relative;
+    padding:16px 14px 18px;
+    border:1px solid rgba(243,240,232,.16);
+  }
+  .wf-step:not(:last-child)::after{
+    content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);
+    color:var(--accent);font-size:12px;z-index:1;
+  }
+  .wf-step b{
+    display:block;font-family:var(--mono);font-size:8.5px;
+    letter-spacing:.1em;color:var(--accent);margin-bottom:10px;
+  }
+  .wf-step h4{font-size:14px;margin-bottom:5px;font-weight:600;color:var(--paper)}
+  .wf-step p{font-size:11px;line-height:1.6;color:var(--on-dark)}
+  .wf-note{
+    margin-top:16px;text-align:right;
+    font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:rgba(243,240,232,.42);
+  }
+
+  /* ---------- 06 争议 ---------- */
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    display:flex;align-items:center;gap:18px;
+    padding:24px 0;cursor:pointer;list-style:none;
+    font-size:clamp(15px,1.8vw,19px);font-weight:600;letter-spacing:-.01em;
+    transition:color .2s;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::marker{content:""}
+  .faq summary:hover{color:var(--accent-deep)}
+  .q-no{
+    flex:none;width:30px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.05em;
+    color:var(--accent-deep);font-weight:400;
+  }
+  .q-icon{
+    position:relative;flex:none;margin-left:auto;
+    width:28px;height:28px;border:1px solid var(--line-strong);
+    display:grid;place-items:center;
+    transition:background .25s,color .25s,border-color .25s;
+  }
+  .q-icon::before,.q-icon::after{
+    content:"";position:absolute;width:10px;height:1.5px;background:currentColor;
+    transition:transform .25s var(--ease);
+  }
+  .q-icon::after{transform:rotate(90deg)}
+  .faq details[open] .q-icon{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .faq details[open] .q-icon::after{transform:rotate(0)}
+  .ans{
+    max-width:76ch;
+    padding:0 0 28px 48px;
+    font-size:13.5px;line-height:1.85;color:var(--muted);
+  }
+  .ans p + p{margin-top:10px}
+  .ans a{color:var(--ink);text-underline-offset:3px}
+
+  .guides{
+    margin-top:clamp(40px,6vw,66px);
+    display:grid;grid-template-columns:.85fr 1.15fr;
+    border:1px solid var(--line-strong);
+    background:var(--card);
+  }
+  .guides-head{
+    padding:clamp(24px,3vw,36px);
+    background:var(--paper-2);
+    border-right:1px solid var(--line-strong);
+  }
+  .guides-head .kicker{margin-bottom:14px}
+  .guides-head h3{
+    font-size:clamp(19px,2.2vw,26px);line-height:1.35;letter-spacing:-.02em;
+  }
+  .guide-list{
+    padding:10px clamp(22px,3vw,34px);
+    display:grid;grid-template-columns:1fr 1fr;gap:0 24px;
+  }
+  .guide-list li{
+    display:flex;gap:12px;
+    padding:17px 0;border-bottom:1px solid var(--line);
+  }
+  .guide-list li:nth-last-child(-n+1){border-bottom:0}
+  .guide-list .g-no{
+    flex:none;font-family:var(--mono);font-size:9px;color:var(--accent-deep);
+    padding-top:3px;
+  }
+  .guide-list p{font-size:12px;line-height:1.7;color:var(--muted)}
+  .guide-list b{display:block;color:var(--ink);font-size:13px;margin-bottom:3px;font-weight:600}
+
+  /* ---------- 结尾 ---------- */
+  .closing{
+    background:var(--accent);color:var(--ink);
+    padding:clamp(64px,9vw,120px) 0;
+    border-top:1px solid var(--line);
+  }
+  .closing .kicker{color:rgba(18,16,12,.62)}
+  .closing h2{
+    font-size:clamp(2.35rem,6vw,5.2rem);
+    line-height:1.02;letter-spacing:-.045em;font-weight:800;
+    max-width:15ch;
+  }
+  .closing p{
+    max-width:52ch;margin-top:22px;
+    font-size:14px;line-height:1.85;color:rgba(18,16,12,.72);
+  }
+  .closing-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .closing .btn-dark{background:var(--ink);color:var(--paper)}
+  .closing .btn-dark:hover{box-shadow:5px 5px 0 var(--paper)}
+  .btn-outline{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 20px;text-decoration:none;
+    border:1px solid rgba(18,16,12,.4);
+    font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .btn-outline:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  .site-foot{
+    background:var(--ink);color:var(--paper);
+    padding:clamp(48px,6vw,72px) 0 26px;
+  }
+  .foot-grid{
+    display:grid;grid-template-columns:1.1fr .8fr .8fr .9fr;
+    gap:clamp(24px,4vw,52px);
+  }
+  .foot-brand{font-weight:700;font-size:20px;letter-spacing:.01em}
+  .foot-brand span{display:flex;align-items:center;gap:9px}
+  .foot-brand .brand-mark{width:18px;height:18px}
+  .foot-brand small{
+    display:block;margin-top:10px;
+    font-family:var(--mono);font-size:9px;line-height:1.7;
+    letter-spacing:.04em;color:rgba(243,240,232,.42);
+  }
+  .foot-col h4{
+    margin-bottom:16px;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:rgba(243,240,232,.42);font-weight:400;
+  }
+  .foot-col ul{display:flex;flex-direction:column;gap:9px}
+  .foot-col a{
+    font-size:12px;color:rgba(243,240,232,.78);text-decoration:none;
+    transition:color .2s;
+  }
+  .foot-col a:hover{color:var(--accent)}
+  .foot-note p{font-size:11.5px;line-height:1.8;color:rgba(243,240,232,.5)}
+  .foot-note p + p{margin-top:10px}
+  .foot-bottom{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    margin-top:clamp(36px,5vw,56px);padding-top:16px;
+    border-top:1px solid rgba(243,240,232,.14);
+    font-family:var(--mono);font-size:9px;letter-spacing:.04em;
+    color:rgba(243,240,232,.38);
+  }
+  .foot-bottom a{color:inherit;text-decoration:none}
+  .foot-bottom a:hover{color:var(--accent)}
+
+  /* ---------- 出现动画 ---------- */
+  .reveal-init{
+    opacity:0;transform:translateY(22px);
+    transition:opacity .7s var(--ease),transform .7s var(--ease);
+  }
+  .reveal-init.is-in{opacity:1;transform:none}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:1080px){
+    .cap-grid{grid-template-columns:repeat(2,1fr)}
+    .tool-grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1.2fr 1fr 1fr}
+    .foot-note{grid-column:1 / -1}
+  }
+  @media (max-width:900px){
+    .head-inner{height:64px}
+    .nav{
+      position:absolute;left:0;right:0;top:64px;
+      flex-direction:column;gap:0;margin:0;
+      padding:4px 24px 18px;
+      background:var(--paper);border-bottom:1px solid var(--line);
+      box-shadow:0 24px 40px rgba(18,16,12,.08);
+      visibility:hidden;opacity:0;transform:translateY(-8px);
+      transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s;
+    }
+    .menu-open .nav{visibility:visible;opacity:1;transform:none}
+    .nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:11px}
+    .nav a:last-child{border-bottom:0}
+    .head-cta{display:none}
+    .menu-btn{display:flex}
+    .hero{min-height:0}
+    .hero-inner{grid-template-columns:1fr;padding-top:clamp(36px,7vh,60px)}
+    .hero h1{max-width:12ch;font-size:clamp(2.65rem,10.5vw,4.6rem)}
+    .hero-art{min-height:0;margin-top:26px}
+    .disc-stage{width:min(68vw,330px)}
+    .tag-a{left:-3%}
+    .tag-b{right:-2%}
+    .section{padding:clamp(56px,8vw,84px) 0}
+    .sec-head{grid-template-columns:1fr;gap:12px}
+    .sec-no{padding-top:0}
+    .timeline::before{left:7px}
+    .tl-item,.tl-item:nth-child(even){
+      width:100%;margin-left:0;padding:0 0 34px 32px;
+    }
+    .tl-dot,.tl-item:nth-child(even) .tl-dot{left:2px;right:auto;top:11px}
+    .case-grid{grid-template-columns:1fr}
+    .case-card:nth-child(even){margin-top:0}
+    .impact-grid{grid-template-columns:1fr}
+    .imp-col + .imp-col{border-left:0;border-top:1px solid rgba(243,240,232,.18)}
+    .workflow{grid-template-columns:1fr 1fr}
+    .wf-step:not(:last-child)::after{content:""}
+    .guides{grid-template-columns:1fr}
+    .guides-head{border-right:0;border-bottom:1px solid var(--line-strong)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .foot-brand{grid-column:1 / -1}
+  }
+  @media (max-width:620px){
+    .wrap,.head-inner,.hero-inner{width:calc(100% - 32px)}
+    .hero h1{font-size:clamp(2.5rem,12.5vw,3.4rem)}
+    .hero-lead{font-size:14px}
+    .hero-anchors{gap:10px}
+    .hero-anchors .y{font-size:19px}
+    .hero-anchors .t{font-size:8px}
+    .hero-tag{font-size:7.5px;padding:6px 8px}
+    .tag-a{top:1%;left:-2%}
+    .tag-b{right:0;bottom:4%}
+    .disc-caption{font-size:8px;bottom:-28px}
+    .cap-grid{grid-template-columns:1fr}
+    .cap-card{min-height:0}
+    .tool-grid{grid-template-columns:1fr}
+    .tool-card{min-height:0}
+    .ans{padding-left:0}
+    .guide-list{grid-template-columns:1fr}
+    .guide-list li:last-child{border-bottom:0}
+    .workflow{grid-template-columns:1fr}
+    .wf-step:not(:last-child)::after{
+      content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%);
+    }
+    .closing h2{font-size:clamp(2.1rem,11vw,3.2rem)}
+    .foot-grid{grid-template-columns:1fr}
+    .foot-brand{grid-column:auto}
+    .foot-bottom{flex-direction:column;gap:8px}
+    .case-art{height:160px}
+    .case-year{font-size:56px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+      scroll-behavior:auto !important;
+    }
+    .reveal-init{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-head" id="siteHead">
+  <div class="head-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>AI×MUSIC</span>
+      <small>专题报告</small>
+    </a>
+    <nav class="nav" id="nav" aria-label="章节导航">
+      <a href="#overview">概览</a>
+      <a href="#timeline">时间线</a>
+      <a href="#cases">案例</a>
+      <a href="#tools">工具</a>
+      <a href="#impact">影响</a>
+      <a href="#debate">争议</a>
+    </nav>
+    <a class="head-cta" href="#tools">工具清单 <span>↗</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Special Report · AI × Music · 2026</p>
+        <h1>音乐，<br>正在被<em class="mark">重新生成</em>。</h1>
+        <p class="hero-lead">
+          从 1951 年计算机第一次奏响旋律，到一句话生成一首完整的歌，AI 用七十余年从实验室走进播放列表。它做了什么、改变了什么、又留下了哪些争议——这是关于机器与音乐的一份清晰切片。
+        </p>
+        <div class="hero-actions">
+          <a class="btn-dark" href="#overview">开始阅读 <span aria-hidden="true">↓</span></a>
+          <a class="btn-text" href="#tools">直达工具清单 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-anchors">
+          <a href="#timeline">
+            <span class="y">1951</span>
+            <span class="t">计算机第一次演奏音乐</span>
+          </a>
+          <a href="#timeline">
+            <span class="y">2016</span>
+            <span class="t">AI 模仿披头士的单曲</span>
+          </a>
+          <a href="#timeline">
+            <span class="y">2023</span>
+            <span class="t">生成式音乐走向大众</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="disc-stage">
+          <div class="disc"></div>
+          <svg class="orbit" viewBox="0 0 400 400">
+            <defs>
+              <path id="orbitPath" d="M200,200 m-182,0 a182,182 0 1,1 364,0 a182,182 0 1,1 -364,0"></path>
+            </defs>
+            <text textLength="1140" lengthAdjust="spacing">
+              <textPath href="#orbitPath">MACHINE LISTENING · MACHINE COMPOSING · HUMAN DECIDING · MACHINE LISTENING ·</textPath>
+            </text>
+          </svg>
+          <div class="disc-label">
+            <b>AI</b>
+            <span>SIDE A<br>1951—2026</span>
+          </div>
+          <span class="hero-tag tag-a">PROMPT → SONG</span>
+          <span class="hero-tag tag-b">HUMAN IN THE LOOP</span>
+          <span class="disc-caption">Computer music · 1951—2026</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Text to Music</span><i>✳</i><span>Voice Synthesis</span><i>✳</i><span>AI Mastering</span><i>✳</i><span>Stem Separation</span><i>✳</i><span>Generative Scores</span><i>✳</i><span>Human in the Loop</span><i>✳</i><span>Latent Space</span><i>✳</i><span>Machine Improvisation</span><i>✳</i>
+        </div>
+        <div class="marquee-group">
+          <span>Text to Music</span><i>✳</i><span>Voice Synthesis</span><i>✳</i><span>AI Mastering</span><i>✳</i><span>Stem Separation</span><i>✳</i><span>Generative Scores</span><i>✳</i><span>Human in the Loop</span><i>✳</i><span>Latent Space</span><i>✳</i><span>Machine Improvisation</span><i>✳</i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 概览 -->
+  <section class="section scroll-margin" id="overview">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="sec-no">01</div>
+        <div>
+          <p class="kicker">The Shift · 发生了什么</p>
+          <h2>AI 没有只做一件事。<br>它进入了音乐的每个环节。</h2>
+          <p class="sec-lead">
+            AI 并没有只做一件事。它同时进入了创作、演奏、制作、分发和聆听的每个环节——把过去需要团队、设备与预算才能完成的工作，压缩成几次点击，也把新的问题一起带了进来。
+          </p>
+        </div>
+      </div>
+
+      <div class="cap-grid">
+        <article class="cap-card" data-reveal>
+          <div class="cap-top">
+            <span class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+            </span>
+            <span class="cap-no">01</span>
+          </div>
+          <h3>作曲与编曲</h3>
+          <p>根据风格、情绪或参考曲目，生成旋律、和声与多轨编曲。它更擅长给出大量可编辑的起点，而不是一次到位的成品。</p>
+          <p class="cap-ex">例：<b>Suno · AIVA</b></p>
+        </article>
+
+        <article class="cap-card" data-reveal>
+          <div class="cap-top">
+            <span class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3"/></svg>
+            </span>
+            <span class="cap-no">02</span>
+          </div>
+          <h3>人声与歌声合成</h3>
+          <p>从虚拟歌姬到声音克隆，AI 能生成主唱、和声与跨语言演唱。声音变得可复制，也让授权与人格权成为核心议题。</p>
+          <p class="cap-ex">例：<b>ElevenLabs · Vocaloid</b></p>
+        </article>
+
+        <article class="cap-card" data-reveal>
+          <div class="cap-top">
+            <span class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h9M4 18h6"/><path d="m17 13 3 3-3 3"/></svg>
+            </span>
+            <span class="cap-no">03</span>
+          </div>
+          <h3>歌词与概念共创</h3>
+          <p>大语言模型可以写词、押韵、改写、提供标题与叙事方向，帮助创作者更快跨过“空白页”的焦虑。</p>
+          <p class="cap-ex">例：<b>ChatGPT · Claude</b></p>
+        </article>
+
+        <article class="cap-card" data-reveal>
+          <div class="cap-top">
+            <span class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M19 7h1M4 17h4M14 17h6"/><circle cx="16" cy="7" r="2.4"/><circle cx="10.5" cy="17" r="2.4"/></svg>
+            </span>
+            <span class="cap-no">04</span>
+          </div>
+          <h3>混音与母带</h3>
+          <p>自动均衡、压缩、响度匹配与空间处理，让独立音乐人以更低成本获得接近发行标准的成品。</p>
+          <p class="cap-ex">例：<b>LANDR · iZotope Ozone</b></p>
+        </article>
+
+        <article class="cap-card" data-reveal>
+          <div class="cap-top">
+            <span class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-9 5 9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+            </span>
+            <span class="cap-no">05</span>
+          </div>
+          <h3>分离与修复</h3>
+          <p>把成品拆成人声、鼓、贝斯等分轨，或从老录音中提取被噪声掩盖的声音。它既服务修复，也服务采样与混音。</p>
+          <p class="cap-ex">例：<b>Demucs · LALAL.AI</b></p>
+        </article>
+
+        <article class="cap-card" data-reveal>
+          <div class="cap-top">
+            <span class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+            </span>
+            <span class="cap-no">06</span>
+          </div>
+          <h3>配乐与声音设计</h3>
+          <p>为视频、游戏、广告与播客按秒生成音乐和音效，可控制情绪、节奏、时长与段落结构。</p>
+          <p class="cap-ex">例：<b>Soundraw · Mubert</b></p>
+        </article>
+
+        <article class="cap-card" data-reveal>
+          <div class="cap-top">
+            <span class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <span class="cap-no">07</span>
+          </div>
+          <h3>推荐与分发</h3>
+          <p>推荐算法决定哪些歌被听见，也反过来影响创作趋势。这是 AI 对音乐产业最隐蔽、也最深远的影响之一。</p>
+          <p class="cap-ex">例：<b>Spotify · 短视频平台</b></p>
+        </article>
+
+        <article class="cap-card" data-reveal>
+          <div class="cap-top">
+            <span class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5-6-3.5Z"/></svg>
+            </span>
+            <span class="cap-no">08</span>
+          </div>
+          <h3>现场与互动</h3>
+          <p>AI 可以实时分析演奏、生成伴奏，也能成为互动装置、游戏音频或沉浸式演出里的共同演奏者。</p>
+          <p class="cap-ex">例：<b>Continuator · AI 乐器</b></p>
+        </article>
+
+        <article class="cap-card" data-reveal>
+          <div class="cap-top">
+            <span class="cap-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2V5Z"/><path d="M8 7h6M8 11h4"/></svg>
+            </span>
+            <span class="cap-no">09</span>
+          </div>
+          <h3>音乐教育</h3>
+          <p>视唱练耳、节奏纠错、个性化练习与伴奏生成，让练习更像有一位随时在场的陪练。</p>
+          <p class="cap-ex">例：<b>AI 陪练 · 智能乐谱</b></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 时间线 -->
+  <section class="section scroll-margin" id="timeline">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="sec-no">02</div>
+        <div>
+          <p class="kicker">Timeline · 发展简史</p>
+          <h2>这不是 2023 年<br>才出现的新事物。</h2>
+          <p class="sec-lead">
+            AI 音乐的历史几乎和现代计算机一样长。从规则与随机数，到深度神经网络，再到端到端生成音频——每一次技术跃迁，都重新定义了“谁能作曲”。
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <article class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-year">1951 <small>First computer music</small></div>
+          <h3>计算机第一次“唱歌”</h3>
+          <p>英国 Ferranti Mark 1 用程序播放《God Save the King》，BBC 录下这段声音。计算机音乐由此进入公众视野。</p>
+        </article>
+
+        <article class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-year">1957 <small>Illiac Suite</small></div>
+          <h3>第一首算法乐曲</h3>
+          <p>Lejaren Hiller 与 Leonard Isaacson 用 Illinois 自动计算机创作《Illiac Suite》，被视为计算机作曲的开端。规则、随机与作曲第一次被写进同一套程序。</p>
+        </article>
+
+        <article class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-year">1980s <small>EMI</small></div>
+          <h3>“风格模仿”登场</h3>
+          <p>David Cope 开始 Experiments in Musical Intelligence，通过分析巴赫、莫扎特等作品的结构与语法，生成风格高度相似的新曲。争议从那时就已出现：这算创作，还是高级拼贴？</p>
+        </article>
+
+        <article class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-year">1997 <small>Bach by Design</small></div>
+          <h3>虚拟巴赫发行专辑</h3>
+          <p>Cope 用 EMI 生成的《Bach by Design》正式发行。机器作品开始进入唱片工业，而不仅是实验室。</p>
+        </article>
+
+        <article class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-year">2002 <small>Continuator</small></div>
+          <h3>人机即兴</h3>
+          <p>Sony CSL 的 Continuator 能实时学习演奏者的风格并接续乐句，把 AI 从“离线作曲”推向“现场对话”。</p>
+        </article>
+
+        <article class="tl-item key" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-year">2016 <small>AI pop &amp; AIVA</small></div>
+          <h3>AI 流行歌与 AI 作曲家</h3>
+          <p>Flow Machines 的《Daddy's Car》模仿披头士风格完成；同年 AIVA 成立，开始面向影视、游戏与广告提供作曲能力。</p>
+        </article>
+
+        <article class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-year">2019 <small>MuseNet · Bach Doodle</small></div>
+          <h3>深度学习进入旋律与和声</h3>
+          <p>OpenAI MuseNet 可生成跨风格、多乐器的长序列；Google 的 Bach Doodle 让数千万普通用户第一次亲手“和 AI 一起作曲”。</p>
+        </article>
+
+        <article class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-year">2020 <small>Jukebox</small></div>
+          <h3>端到端音频生成</h3>
+          <p>OpenAI Jukebox 直接从零生成带人声的音频。音质仍粗糙，但“文本/风格 → 完整声音”的路线被打开。</p>
+        </article>
+
+        <article class="tl-item key" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-year">2023 <small>Generative music</small></div>
+          <h3>生成式音乐走向大众</h3>
+          <p>MusicLM、MusicGen 推动文本生成音乐；Suno 让“一句话成歌”进入消费级市场；AI 翻唱与声音克隆同时引爆版权争议。</p>
+        </article>
+
+        <article class="tl-item key" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-year">2024 <small>Lawsuits</small></div>
+          <h3>诉讼之年</h3>
+          <p>RIAA 代表三大唱片公司起诉 Suno 与 Udio，核心问题是训练数据与输出是否侵权。AI 音乐从“技术演示”进入法律与商业的正面冲突。</p>
+        </article>
+
+        <article class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-year">2025 <small>Licensing</small></div>
+          <h3>从对抗走向授权</h3>
+          <p>部分唱片公司与生成式音乐平台达成和解及授权合作（如 UMG 与 Udio、WMG 与 Suno），行业开始探索“许可 + 分成”的新秩序。</p>
+        </article>
+
+        <article class="tl-item" data-reveal>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-year">2026 <small>Now</small></div>
+          <h3>工具化与规范化并行</h3>
+          <p>生成式音乐成为制作流程中的常规工具，讨论焦点转向透明度、声音授权、艺术家分成与听众的知情权。</p>
+        </article>
+      </div>
+      <p class="tl-note" data-reveal>以上为关键节点，并非完整编年史。不同项目的起始时间口径可能略有差异。</p>
+    </div>
+  </section>
+
+  <!-- 03 案例 -->
+  <section class="section scroll-margin" id="cases">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="sec-no">03</div>
+        <div>
+          <p class="kicker">Case Studies · 代表案例</p>
+          <h2>六次时刻，<br>看见 AI 与人的边界。</h2>
+          <p class="sec-lead">
+            有的案例证明了 AI 能写出流行歌，有的证明了它能修复一段旧录音，还有的把人声、版权与作者身份直接推上谈判桌。它们共同构成了今天的讨论基础。
+          </p>
+        </div>
+      </div>
+
+      <div class="case-grid">
+        <article class="case-card" data-tone="orange" data-reveal>
+          <div class="case-art" aria-hidden="true">
+            <span class="case-type">AI 作曲 · 人机协作</span>
+            <span class="case-year">2016</span>
+          </div>
+          <div class="case-body">
+            <h3>《Daddy's Car》</h3>
+            <p class="case-from">Flow Machines / Sony CSL</p>
+            <p>Flow Machines 分析了大量披头士作品，生成旋律与和声建议，再由音乐人 Benoît Carré 编曲制作。它证明了 AI 可以模仿一种风格到“听起来像”的程度，也明确了当时的分工：AI 出方案，人类做决定。</p>
+            <p class="case-take"><b>启示</b>AI 提供风格与素材，人类负责判断与完成。这种人机分工，至今仍是大多数 AI 音乐工作流的缩影。</p>
+          </div>
+        </article>
+
+        <article class="case-card" data-tone="blue" data-reveal>
+          <div class="case-art" aria-hidden="true">
+            <span class="case-type">商业配乐 · AI 作曲家</span>
+            <span class="case-year">2016</span>
+          </div>
+          <div class="case-body">
+            <h3>AIVA</h3>
+            <p class="case-from">AIVA Technologies</p>
+            <p>AIVA 是较早面向商业场景的 AI 作曲工具，为影视、游戏与广告生成配乐，并允许导出分轨、继续编辑。它进入法国音乐版权组织 SACEM 的视野，也成为“AI 能否被视作作者”讨论中的标志性案例。</p>
+            <p class="case-take"><b>启示</b>当 AI 能稳定产出可商用配乐，“作曲家”的工作被拆成生成、筛选与授权三个新环节。</p>
+          </div>
+        </article>
+
+        <article class="case-card" data-tone="lime" data-reveal>
+          <div class="case-art" aria-hidden="true">
+            <span class="case-type">大众共创 · 交互实验</span>
+            <span class="case-year">2019</span>
+          </div>
+          <div class="case-body">
+            <h3>Google Bach Doodle</h3>
+            <p class="case-from">Google Doodle · 机器学习</p>
+            <p>Google 用机器学习为玩家输入的两小节旋律实时配和声，把“和 AI 一起作曲”变成一个小游戏。上线期间产生了数千万段旋律，成为 AI 音乐最大规模的一次公众教育。</p>
+            <p class="case-take"><b>启示</b>把复杂的生成模型藏进一个小游戏：先让人玩起来，再谈它会改变什么。</p>
+          </div>
+        </article>
+
+        <article class="case-card" data-tone="ink" data-reveal>
+          <div class="case-art" aria-hidden="true">
+            <span class="case-type">AI 音频修复 · 遗产</span>
+            <span class="case-year">2023</span>
+          </div>
+          <div class="case-body">
+            <h3>The Beatles《Now and Then》</h3>
+            <p class="case-from">Apple Records · 机器学习音频分离</p>
+            <p>这并不是一首 AI 作曲的歌。制作团队用机器学习音频分离技术，从列侬 1970 年代的家庭录音中剥离钢琴与噪声，保留并修复他的人声。AI 在这里扮演的是“声音修复师”。</p>
+            <p class="case-take"><b>启示</b>AI 不只创造新声音，也能找回旧声音。修复与分离，是它对音乐遗产最温和的一种介入。</p>
+          </div>
+        </article>
+
+        <article class="case-card" data-tone="pink" data-reveal>
+          <div class="case-art" aria-hidden="true">
+            <span class="case-type">声音克隆 · 版权争议</span>
+            <span class="case-year">2023</span>
+          </div>
+          <div class="case-body">
+            <h3>《Heart on My Sleeve》</h3>
+            <p class="case-from">Ghostwriter · 匿名创作者</p>
+            <p>匿名创作者 Ghostwriter 用 AI 合成 Drake 与 The Weeknd 的声音，歌曲在流媒体迅速走红后因版权投诉被下架。它把两个问题推到台前：声音能否被保护？平台如何在作品爆红前识别侵权？</p>
+            <p class="case-take"><b>启示</b>当声音可以被复制，版权法面对的就不只是“歌”，还有“谁的声音算谁”。</p>
+          </div>
+        </article>
+
+        <article class="case-card" data-tone="paper" data-reveal>
+          <div class="case-art" aria-hidden="true">
+            <span class="case-type">授权实验 · 声音主权</span>
+            <span class="case-year">2023</span>
+          </div>
+          <div class="case-body">
+            <h3>Grimes 的 Elf.Tech</h3>
+            <p class="case-from">Grimes · CreateSafe</p>
+            <p>Grimes 开放自己的 AI 声音模型，允许粉丝创作并发行歌曲，并约定共享版税。这是早期少见的“先授权、再创作”样本：把声音克隆从灰色地带拉进可谈判的商业框架。</p>
+            <p class="case-take"><b>启示</b>与其禁止克隆，不如设计一套授权与分成规则。这是艺术家主动拥抱 AI 的一种实验。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 工具 -->
+  <section class="section scroll-margin" id="tools">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="sec-no">04</div>
+        <div>
+          <p class="kicker">Toolbox · 工具清单</p>
+          <h2>从一句话成歌，<br>到一轨母带。</h2>
+          <p class="sec-lead">
+            以下工具覆盖歌曲生成、配乐、后期、人声与开源研究。它们的能力、授权模式与适用场景各不相同——商用前请务必阅读官方条款，并确认训练数据与输出权利。
+          </p>
+        </div>
+      </div>
+
+      <div class="tools-top" data-reveal>
+        <div class="tool-filters" role="group" aria-label="按类别筛选工具">
+          <button class="filter active" data-filter="all">全部 <span>11</span></button>
+          <button class="filter" data-filter="song">歌曲生成</button>
+          <button class="filter" data-filter="score">配乐与声音</button>
+          <button class="filter" data-filter="audio">后期与人声</button>
+          <button class="filter" data-filter="research">研究与开源</button>
+        </div>
+        <p class="tool-count" id="toolCount">显示 11 个工具</p>
+      </div>
+
+      <div class="tool-grid" id="toolGrid">
+        <article class="tool-card" data-cat="song" data-reveal>
+          <div class="tool-head"><span class="tool-cat">歌曲生成</span><span>↗</span></div>
+          <h3>Suno</h3>
+          <p>输入一句描述，生成带人声与编曲的完整歌曲。适合快速原型、玩票创作与短视频配乐，也是生成式音乐大众化的代表产品。</p>
+          <ul class="tool-tags"><li>文本生成歌曲</li><li>人声</li><li>订阅制</li></ul>
+          <a class="tool-link" href="https://suno.com/" target="_blank" rel="noopener noreferrer">suno.com <span>↗</span></a>
+        </article>
+
+        <article class="tool-card" data-cat="song" data-reveal>
+          <div class="tool-head"><span class="tool-cat">歌曲生成</span><span>↗</span></div>
+          <h3>Udio</h3>
+          <p>以音质与可控性见长的歌曲生成平台，支持片段续写与风格探索。经历版权诉讼后，正转向授权与合作模式。</p>
+          <ul class="tool-tags"><li>歌曲生成</li><li>续写</li><li>授权合作</li></ul>
+          <a class="tool-link" href="https://www.udio.com/" target="_blank" rel="noopener noreferrer">udio.com <span>↗</span></a>
+        </article>
+
+        <article class="tool-card" data-cat="score" data-reveal>
+          <div class="tool-head"><span class="tool-cat">配乐与声音</span><span>↗</span></div>
+          <h3>AIVA</h3>
+          <p>面向影视、游戏与广告的 AI 作曲工具，可按情绪与时长生成配乐，并导出分轨继续编辑。适合需要稳定产出配乐的场景。</p>
+          <ul class="tool-tags"><li>影视配乐</li><li>分轨导出</li><li>商用授权</li></ul>
+          <a class="tool-link" href="https://www.aiva.ai/" target="_blank" rel="noopener noreferrer">aiva.ai <span>↗</span></a>
+        </article>
+
+        <article class="tool-card" data-cat="score" data-reveal>
+          <div class="tool-head"><span class="tool-cat">配乐与声音</span><span>↗</span></div>
+          <h3>Soundraw</h3>
+          <p>按风格、情绪与长度生成免版税背景音乐，适合视频、播客与商业内容。生成后可调整段落并下载分轨。</p>
+          <ul class="tool-tags"><li>免版税</li><li>视频配乐</li><li>段落编辑</li></ul>
+          <a class="tool-link" href="https://soundraw.io/" target="_blank" rel="noopener noreferrer">soundraw.io <span>↗</span></a>
+        </article>
+
+        <article class="tool-card" data-cat="score" data-reveal>
+          <div class="tool-head"><span class="tool-cat">配乐与声音</span><span>↗</span></div>
+          <h3>Mubert</h3>
+          <p>实时生成无限音乐流，常用于直播、应用内背景音乐与品牌声音场景。强调持续、无重复的听觉陪伴。</p>
+          <ul class="tool-tags"><li>实时生成</li><li>直播</li><li>品牌音乐</li></ul>
+          <a class="tool-link" href="https://mubert.com/" target="_blank" rel="noopener noreferrer">mubert.com <span>↗</span></a>
+        </article>
+
+        <article class="tool-card" data-cat="audio" data-reveal>
+          <div class="tool-head"><span class="tool-cat">后期与人声</span><span>↗</span></div>
+          <h3>LANDR</h3>
+          <p>AI 母带处理与分发平台，上传混音即可获得响度、均衡与动态优化，适合独立音乐人快速完成发行准备。</p>
+          <ul class="tool-tags"><li>AI 母带</li><li>分发</li><li>独立音乐人</li></ul>
+          <a class="tool-link" href="https://www.landr.com/" target="_blank" rel="noopener noreferrer">landr.com <span>↗</span></a>
+        </article>
+
+        <article class="tool-card" data-cat="audio" data-reveal>
+          <div class="tool-head"><span class="tool-cat">后期与人声</span><span>↗</span></div>
+          <h3>iZotope Ozone</h3>
+          <p>行业常用的母带套件，提供 AI 辅助的均衡、动态与母带建议。它给的是起点，最终判断仍应由耳朵完成。</p>
+          <ul class="tool-tags"><li>母带</li><li>混音辅助</li><li>专业工具</li></ul>
+          <a class="tool-link" href="https://www.izotope.com/" target="_blank" rel="noopener noreferrer">izotope.com <span>↗</span></a>
+        </article>
+
+        <article class="tool-card" data-cat="audio" data-reveal>
+          <div class="tool-head"><span class="tool-cat">后期与人声</span><span>↗</span></div>
+          <h3>ElevenLabs</h3>
+          <p>语音合成与声音克隆平台，已扩展到歌声与音乐生成。能力很强，使用时也需格外注意声音授权与平台政策。</p>
+          <ul class="tool-tags"><li>声音克隆</li><li>歌声合成</li><li>需授权</li></ul>
+          <a class="tool-link" href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer">elevenlabs.io <span>↗</span></a>
+        </article>
+
+        <article class="tool-card" data-cat="audio" data-reveal>
+          <div class="tool-head"><span class="tool-cat">后期与人声</span><span>↗</span></div>
+          <h3>LALAL.AI</h3>
+          <p>AI 人声与伴奏分离、音频清理工具，也常用于采样、混音与卡拉 OK 制作。操作简单，适合非专业用户。</p>
+          <ul class="tool-tags"><li>分轨分离</li><li>降噪</li><li>采样</li></ul>
+          <a class="tool-link" href="https://www.lalal.ai/" target="_blank" rel="noopener noreferrer">lalal.ai <span>↗</span></a>
+        </article>
+
+        <article class="tool-card" data-cat="research" data-reveal>
+          <div class="tool-head"><span class="tool-cat">研究与开源</span><span>↗</span></div>
+          <h3>Magenta</h3>
+          <p>Google 的开源音乐 AI 项目，提供 Magenta Studio、MusicVAE 等工具，适合研究、实验创作与教学。</p>
+          <ul class="tool-tags"><li>开源</li><li>研究</li><li>插件</li></ul>
+          <a class="tool-link" href="https://magenta.tensorflow.org/" target="_blank" rel="noopener noreferrer">magenta.tensorflow.org <span>↗</span></a>
+        </article>
+
+        <article class="tool-card" data-cat="research" data-reveal>
+          <div class="tool-head"><span class="tool-cat">研究与开源</span><span>↗</span></div>
+          <h3>MusicGen</h3>
+          <p>Meta 开源的文本生成音乐模型，可本地部署与微调，适合开发者、研究者与希望掌控数据的团队。</p>
+          <ul class="tool-tags"><li>开源</li><li>文本生成音乐</li><li>可微调</li></ul>
+          <a class="tool-link" href="https://github.com/facebookresearch/audiocraft" target="_blank" rel="noopener noreferrer">audiocraft <span>↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 影响 -->
+  <section class="section scroll-margin impact" id="impact">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="sec-no">05</div>
+        <div>
+          <p class="kicker">The Impact · 影响</p>
+          <h2>它同时带来了<br>机会与张力。</h2>
+          <p class="sec-lead">
+            AI 对音乐的影响不是单向的“替代”或“赋能”。它一边降低表达门槛，一边重新分配注意力、收入与作者身份。理解这种双面性，比简单站队更重要。
+          </p>
+        </div>
+      </div>
+
+      <div class="impact-grid" data-reveal>
+        <div class="imp-col">
+          <h3><span>+</span> 正在被打开的机会</h3>
+          <ul class="imp-list">
+            <li>
+              <span class="n">01</span>
+              <div>
+                <h4>创作门槛显著下降</h4>
+                <p>不会乐器、不懂编曲的人，也能把脑海中的旋律变成可听的 demo；短视频创作者获得了低成本、可定制的配乐。</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">02</span>
+              <div>
+                <h4>效率重新分配</h4>
+                <p>配乐、母带、分轨等重复劳动被压缩，省下的时间可以回到创意、叙事与判断——那些更难被自动化的部分。</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">03</span>
+              <div>
+                <h4>新的创作方式</h4>
+                <p>提示、迭代、风格混合成为新的“乐器”。无限变体让选择本身变成创作，审美与筛选能力变得更值钱。</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">04</span>
+              <div>
+                <h4>新的岗位与市场</h4>
+                <p>AI 音频工程师、授权顾问、声音模型训练师、AI 现场演出设计——围绕工具的新职业正在出现。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="imp-col">
+          <h3><span>−</span> 仍然悬而未决的问题</h3>
+          <ul class="imp-list">
+            <li>
+              <span class="n">01</span>
+              <div>
+                <h4>训练数据与版权</h4>
+                <p>模型学习了谁的作品？是否属于合理使用？许可与分成机制仍在诉讼、谈判与立法中形成。</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">02</span>
+              <div>
+                <h4>声音的人格权</h4>
+                <p>克隆歌手声音的门槛极低，伪造、诈骗与未授权翻唱随之而来。声音是否应像肖像一样受到保护，正在成为共识。</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">03</span>
+              <div>
+                <h4>市场过载与注意力</h4>
+                <p>每日上传量激增，发现机制更加依赖平台算法。对独立音乐人而言，被听见可能比制作更难。</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">04</span>
+              <div>
+                <h4>劳动替代与同质化</h4>
+                <p>模板化配乐压缩了中低端市场；模型倾向于“平均好听”，人类的文化冒险与不完美反而更珍贵。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="impact-quote" data-reveal>“AI 改变的不是音乐是否需要人，<br>而是<em>人在音乐的哪个位置</em>。”</p>
+
+      <div class="workflow" data-reveal>
+        <div class="wf-step"><b>STEP 01</b><h4>意图</h4><p>想表达什么、给谁听</p></div>
+        <div class="wf-step"><b>STEP 02</b><h4>输入</h4><p>提示词、参考曲或旋律</p></div>
+        <div class="wf-step"><b>STEP 03</b><h4>生成</h4><p>批量候选与风格变体</p></div>
+        <div class="wf-step"><b>STEP 04</b><h4>编辑</h4><p>筛选、重写、重录</p></div>
+        <div class="wf-step"><b>STEP 05</b><h4>发布</h4><p>授权、标注、分成</p></div>
+      </div>
+      <p class="wf-note" data-reveal>↺ 每一步都可以回到 AI 重新生成，人的判断贯穿始终。</p>
+    </div>
+  </section>
+
+  <!-- 06 争议 -->
+  <section class="section scroll-margin" id="debate">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="sec-no">06</div>
+        <div>
+          <p class="kicker">Open Questions · 争议与边界</p>
+          <h2>技术跑得比规则快。</h2>
+          <p class="sec-lead">
+            版权、声音、训练数据与透明度，是 AI 音乐最真实的四个战场。下面这些问题没有简单答案，但每一个使用 AI 做音乐的人，都值得先了解它们。
+          </p>
+        </div>
+      </div>
+
+      <div class="faq" data-reveal>
+        <details open>
+          <summary>
+            <span class="q-no">Q1</span>
+            AI 生成的音乐有版权吗？
+            <span class="q-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="ans">
+            <p>不同国家差异很大。普遍趋势是：只有存在人类的实质性创作贡献，成果才可能获得版权保护；纯模型的自动输出通常不受保护。中国法院在 AI 生成图片相关案件中，曾倾向认可人类独创性投入的作用，但音乐领域仍无统一结论。</p>
+            <p>商业使用前，应确认平台的服务条款、训练数据来源、输出权利归属，以及是否需要标注 AI 参与。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="q-no">Q2</span>
+            用 AI 模仿某位歌手的声音，违法吗？
+            <span class="q-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="ans">
+            <p>风险很高。中国《民法典》明确自然人的声音参照肖像权保护；在多数司法辖区，未经许可的声音克隆还可能触及人格权、商标权或不正当竞争。平台通常也禁止未经授权的声音模仿与冒充。</p>
+            <p>如果要使用真实人物的声音，最稳妥的做法是取得明确的书面授权，并对用途、期限与分成作出约定。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="q-no">Q3</span>
+            训练 AI 使用受版权保护的音乐，算合理使用吗？
+            <span class="q-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="ans">
+            <p>这是当前诉讼的核心。美国法院仍在逐案判断“转换性使用”与市场影响；2024 年起，唱片公司与 AI 平台的诉讼推动行业走向授权合作，但规则尚未定型。</p>
+            <p>2025 年前后，部分唱片公司与生成式音乐平台达成和解及授权协议，说明“先许可、再训练”正在成为更现实的路径。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="q-no">Q4</span>
+            AI 会取代音乐人吗？
+            <span class="q-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="ans">
+            <p>更可能的结果是岗位结构变化：重复性、模板化的工作被压缩，而策划、审美、现场表演、艺术家身份与文化表达变得更重要。工具替代任务，不一定替代人。</p>
+            <p>历史上，合成器、采样与数字音频工作站都曾引发“取代”的恐慌，最终改变的是工作流与音乐语言本身。</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="q-no">Q5</span>
+            听众需要知道一首歌是 AI 做的吗？
+            <span class="q-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="ans">
+            <p>透明度正在成为监管与平台政策的重点。欧盟《人工智能法案》对合成内容提出透明度要求；中国自 2025 年 9 月起施行的《人工智能生成合成内容标识办法》也要求对 AI 生成的音视频等内容进行标识。</p>
+            <p>知情权与创作自由之间仍在寻找平衡。对创作者而言，主动披露 AI 参与程度，往往比被动合规更能建立信任。</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="guides" data-reveal>
+        <div class="guides-head">
+          <p class="kicker">A Short Checklist</p>
+          <h3>负责任地使用 AI 音乐，<br>可以先做到这五件事。</h3>
+        </div>
+        <ul class="guide-list">
+          <li><span class="g-no">01</span><p><b>保留创作记录</b>保存提示词、修改过程与人类贡献的证据。</p></li>
+          <li><span class="g-no">02</span><p><b>确认模型与声音授权</b>商用前阅读平台条款，确认训练数据与输出权利。</p></li>
+          <li><span class="g-no">03</span><p><b>不冒用真实艺人</b>声音克隆与风格模仿需获得明确许可。</p></li>
+          <li><span class="g-no">04</span><p><b>主动标注 AI 参与</b>让听众知道哪些部分由 AI 生成。</p></li>
+          <li><span class="g-no">05</span><p><b>约定收益分配</b>与合作者、被采样者提前谈好署名与分成。</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结尾 -->
+  <section class="closing" id="end">
+    <div class="wrap">
+      <p class="kicker" data-reveal>The Takeaway · 写在最后</p>
+      <h2 data-reveal>AI 不会替我们听。<br>但它正在改变，<br>我们听见什么。</h2>
+      <p data-reveal>
+        它让音乐的生产变得前所未有地便宜，也让“为什么创作”变得前所未有地重要。工具会继续进化，而选择听什么、相信什么、为什么被打动，仍然是人做的事。
+      </p>
+      <div class="closing-actions" data-reveal>
+        <a class="btn-dark" href="interactive.html">去听一首 AI 现场生成的歌 <span aria-hidden="true">→</span></a>
+        <a class="btn-outline" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span><span class="brand-mark" aria-hidden="true"></span> AI×MUSIC</span>
+        <small>一份关于机器与音乐的观察<br>EDITION 2026.12</small>
+      </div>
+      <div class="foot-col">
+        <h4>参考与延伸</h4>
+        <ul>
+          <li><a href="https://magenta.tensorflow.org/" target="_blank" rel="noopener noreferrer">Google Magenta</a></li>
+          <li><a href="https://openai.com/index/musenet/" target="_blank" rel="noopener noreferrer">OpenAI MuseNet</a></li>
+          <li><a href="https://google-research.github.io/seanet/musiclm/examples/" target="_blank" rel="noopener noreferrer">Google Research · MusicLM</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>工具与行业</h4>
+        <ul>
+          <li><a href="https://suno.com/" target="_blank" rel="noopener noreferrer">Suno</a></li>
+          <li><a href="https://www.udio.com/" target="_blank" rel="noopener noreferrer">Udio</a></li>
+          <li><a href="https://www.aiva.ai/" target="_blank" rel="noopener noreferrer">AIVA</a></li>
+          <li><a href="https://www.riaa.com/" target="_blank" rel="noopener noreferrer">RIAA</a></li>
+          <li><a href="https://www.ifpi.org/" target="_blank" rel="noopener noreferrer">IFPI</a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-note">
+        <h4>说明</h4>
+        <p>本页为科普性内容整理，不构成法律意见。案例日期、工具功能与授权政策可能随官方更新而变化，请以原始来源为准。</p>
+        <p>内容更新于 2026 年 12 月。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>AI × MUSIC / A FIELD NOTES REPORT</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const head = $('#siteHead');
+  const nav = $('#nav');
+  const menuBtn = $('#menuBtn');
+  const progress = $('#progress');
+
+  /* ---------- 滚动进度 & 顶栏 ---------- */
+  function onScroll() {
+    head.classList.toggle('scrolled', window.scrollY > 10);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progress.style.transform = `scaleX(${ratio})`;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 移动端菜单 ---------- */
+  function setMenu(open) {
+    head.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  }
+  menuBtn.addEventListener('click', () => {
+    setMenu(!head.classList.contains('menu-open'));
+  });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => {
+    if (head.classList.contains('menu-open') && !head.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && head.classList.contains('menu-open')) setMenu(false);
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900 && head.classList.contains('menu-open')) setMenu(false);
+  });
+
+  /* ---------- 章节高亮 ---------- */
+  const navLinks = $$('#nav a');
+  const sections = navLinks
+    .map(a => document.getElementById(a.getAttribute('href').slice(1)))
+    .filter(Boolean);
+
+  function setActive(id) {
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  }
+
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-32% 0px -58% 0px', threshold: 0 });
+    sections.forEach(s => spy.observe(s));
+  }
+
+  /* ---------- 出现动画 ---------- */
+  const revealEls = $$('[data-reveal]');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    revealEls.forEach(el => el.classList.add('reveal-init'));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  /* ---------- 工具筛选 ---------- */
+  const filters = $$('.filter');
+  const toolCards = $$('.tool-card');
+  const toolCount = $('#toolCount');
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.filter;
+      filters.forEach(b => b.classList.toggle('active', b === btn));
+      let visible = 0;
+      toolCards.forEach(card => {
+        const show = key === 'all' || card.dataset.cat === key;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      toolCount.textContent = `显示 ${visible} 个工具`;
+    });
+  });
+})();
+</script>
+</body>
+</html>
